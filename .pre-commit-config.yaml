@@ -1,0 +1,17 @@
+# Hooks exécutés automatiquement à chaque `git commit`.
+# Garantissent que tout code commité est linté ET formaté de façon identique,
+# quel que soit l'auteur ou son éditeur.
+#
+# Installation (une fois par clone) :
+#   pip install pre-commit
+#   pre-commit install
+#
+# Lancer manuellement sur tout le repo : pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.21  # doit correspondre à la version de ruff du projet
+    hooks:
+      - id: ruff-check      # linter (corrige ce qui est auto-corrigeable)
+        args: [--fix]
+      - id: ruff-format     # formateur (style déterministe)
